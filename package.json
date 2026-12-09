@@ -1,0 +1,42 @@
+{
+  "name": "uulcs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UX/UI Library Component System: component libraries documented with Storybook.",
+  "workspaces": [
+    "libraries/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "smoke": "node scripts/smoke-stories.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "new:library": "node scripts/new-library.mjs",
+    "new:component": "node scripts/new-component.mjs"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "solid-js": "^1.9.20",
+    "storybook": "^11.0.3",
+    "storybook-solidjs-vite": "^11.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^4.1.12"
+  }
+}
