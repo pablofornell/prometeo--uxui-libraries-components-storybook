@@ -1,0 +1,13 @@
+/* DeepGit theme, in the load order of the original app (src/index.tsx). Storybook scopes this file to html.lib-deepgit. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./extra.css";
+@import "./colors.css";
+@import "./global.css";
+@import "../components/ui.css";
+
+/* Tokens the app shell writes at run time: defaults for a standalone library. */
+:root {
+  --dg-text-scale: 1;
+  --dg-toast-width: 320px;
+}

@@ -1,0 +1,122 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  Callout,
+  ColorSwatches,
+  ComponentList,
+  LibraryHeader,
+  SpacingScale,
+  SpecTable,
+  TypeScale,
+} from '../../../.storybook/blocks';
+
+<Meta title="DeepGit/Overview" />
+
+<LibraryHeader id="deepgit">
+  The UI primitives of DeepGit, a desktop Git client that works on many repositories at once. Buttons, fields,
+  overlays, a virtualized tree and list, and the small Git widgets (ref pills, repo chips, status letters) that the
+  log, sidebar and details panel are built from.
+</LibraryHeader>
+
+## Components
+
+<ComponentList id="deepgit" />
+
+**Catalogue / Gallery** renders the app's original development catalogue: every primitive on one page.
+
+## Using it
+
+```tsx
+import { Button, DialogHost, MenuHost, ToastHost, TooltipHost, toast } from '@uulcs/deepgit';
+
+// Once, near the app root: the hosts the imperative APIs render into.
+<>
+  <App />
+  <MenuHost />
+  <DialogHost />
+  <ToastHost />
+  <TooltipHost />
+</>;
+
+<Button variant="primary" onClick={() => toast({ kind: 'success', title: 'Pushed 3 commits' })}>Push</Button>;
+```
+
+<SpecTable
+  head={["API", "Needs"]}
+  rows={[
+    ["`openDialog(Component, props)` (also `ConfirmDialog`)", "`<DialogHost />`"],
+    ["`openMenu(anchor, items)` · `openContextMenu(event, items)`", "`<MenuHost />`"],
+    ["`toast({ kind, title, body, actions })`", "`<ToastHost />` (width from `--dg-toast-width`, default 320 px)"],
+    ["`tip(text, shortcut)` · `use:tooltip` · native `title`", "`<TooltipHost />`"],
+    ["`WindowControls`", "`onMinimize`, `onToggleMaximize`, `onClose` callbacks from the host window API"],
+  ]}
+/>
+
+Components keep the original class names (`.dg-*`), markup and CSS, and import only their own styles. The theme
+(`src/theme/index.css`) loads once for the whole library; in Storybook every DeepGit story mounts the four hosts
+through the `withHosts` decorator.
+
+## Theming
+
+Tokens are `--dg-*` custom properties on `:root[data-theme="dark" | "light"]`. Switch **Theme** in the toolbar to
+compare both values. The blocks below show the tokens components actually reach for; the theme defines about 400 more
+for app surfaces (log graph, diff, matrix, console).
+
+<ColorSwatches
+  title="Surfaces"
+  include={/^--dg-(window-bg|island-bg|panel-bg|layer-1-bg|layer-2-bg|dialog-bg|popup-bg|input-bg|hover-bg|pressed-bg|selection-bg|tooltip-bg)$/}
+/>
+
+<ColorSwatches
+  title="Text & icons"
+  include={/^--dg-(text|text-secondary|text-muted|text-disabled|text-link|text-over-accent|icon|icon-secondary|icon-disabled)$/}
+/>
+
+<ColorSwatches
+  title="Accent & focus"
+  include={/^--dg-(accent|accent-hover|accent-pressed|accent-fg|accent-fill|accent-wash|accent-border|focus-ring)$/}
+/>
+
+<ColorSwatches
+  title="Borders"
+  include={/^--dg-(border|separator|input-border|input-focus-border|popup-border|button-border)$/}
+/>
+
+<ColorSwatches
+  title="Status"
+  include={/^--dg-(success|warning|danger|info|special|neutral)$/}
+/>
+
+<ColorSwatches
+  title="File status"
+  include={/^--dg-status-(added|modified|deleted|renamed|copied|typechange|untracked|conflict|ignored)$/}
+/>
+
+<TypeScale title="Typography" include={/^--dg-(font-ui|font-mono|font-size|font-size-(h[1-4]|medium|small|mono))$/} />
+
+<SpacingScale title="Spacing" include={/^--dg-space-\d$/} />
+
+<SpacingScale
+  title="Radii"
+  include={/^--dg-(button|input|checkbox|pill|badge|popup|tooltip|dialog|island)-radius$/}
+/>
+
+## Source & provenance
+
+<SpecTable
+  head={["Fact", "Value"]}
+  rows={[
+    ["Repository", "`prometeo-deepgit` (private)"],
+    ["Path", "`src/components/ui`"],
+    ["Commit", "`b508a59`"],
+    ["Framework", "SolidJS 1.9, unchanged (`solid` → `solid`): a 1:1 move, no port"],
+    ["App couplings cut", "Tauri window API → callbacks · overlay tracking, persistence, metrics, date format → `src/internal/` · Tauri clipboard → `navigator.clipboard` · `FileStatus` / `RefLabel` types → `src/types.ts`"],
+    ["Pure logic", "`dialogGeometry`, `editMenu`, `menuFilter`, `menuGeometry`, `splitterMath`, `treeExpand`, `util`, theme contrast: moved with their unit tests"],
+    ["Inventory", "`libraries/deepgit/MIGRATION.md`: 25 source components, each with a story"],
+  ]}
+/>
+
+<Callout title="Licenses">
+  DeepGit source: MIT, © 2026 Pablo Fornell. Bundled fonts, unmodified, under the SIL Open Font License 1.1: Inter 4.0
+  (The Inter Project Authors) and JetBrains Mono 2.304 (The JetBrains Mono Project Authors). The 16 × 16 icons are
+  original drawings, no third-party artwork. Full texts in `libraries/deepgit/NOTICE`.
+</Callout>

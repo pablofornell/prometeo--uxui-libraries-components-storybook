@@ -1,0 +1,34 @@
+/*
+ * Tokens added by the frontend that are not in docs/design/tokens.css (DESIGN.md rule 3: add a token,
+ * never hard-code). Loaded right after tokens.css. Keep this file small; ask the designer to promote values.
+ */
+:root {
+  --dg-window-close-hover: #C42B1C;            /* DESIGN.md 2.4: close button hover, both themes */
+  --dg-on-badge: #FFFFFF;
+  --dg-matrix-row-height: round(calc(28 * var(--dg-u)), 1px);                /* DESIGN.md 11.2: branch matrix row, column, action bar */
+  --dg-matrix-col-width: round(calc(120 * var(--dg-u)), 1px);
+  --dg-matrix-repo-col-width: round(calc(208 * var(--dg-u)), 1px);
+  --dg-matrix-action-height: round(calc(44 * var(--dg-u)), 1px);
+  --dg-titlebar-search-height: round(calc(28 * var(--dg-u)), 1px);           /* DESIGN.md 5.1 #8 */
+  --dg-titlebar-search-max-width: 440px;
+  --dg-statusbar-widget-height: round(calc(22 * var(--dg-u)), 1px);          /* DESIGN.md 5.19 */
+  --dg-branch-popup-width: round(calc(420 * var(--dg-u)), 1px);              /* DESIGN.md 5.20 rule 5 */
+  --dg-log-ruler-width: round(calc(14 * var(--dg-u)), 1px);                  /* DESIGN.md 5.7 / 11.5: overview ruler column of the log */
+  --dg-log-search-width: 220px;                /* DESIGN.md 5.5: text filter of the log */
+  --dg-ref-head-w: calc(42 * var(--dg-u));      /* HEAD segment of the split ref pill: 10 px padding + "HEAD" in 11 px semibold (measured), never shrinks */
+  --dg-log-subject-min-width: 120px;           /* log rows: the subject keeps at least this much next to the ref pills (and 40%) */
+  --dg-changes-pane-min-height: round(calc(76 * var(--dg-u)), 1px);         /* Local changes: the Unstaged and the Staged zone each keep at least this (header + two rows) */
+  --dg-changes-list-min-height: round(calc(160 * var(--dg-u)), 1px);         /* Local changes: the two file zones together never get shorter than this */
+  --dg-changes-commit-min-height: round(calc(176 * var(--dg-u)), 1px);       /* Local changes: smallest full commit box (target row, 3 message lines, button bar) */
+  --dg-shell-main-min-height: 260px;           /* shell: the main + details row never gets shorter than this */
+  --dg-sidebar-row-height: round(calc(26 * var(--dg-u)), 1px);     /* sidebar tree rows (read by Sidebar.tsx) */
+  --dg-font-size-subject: round(calc(15 * var(--dg-u)), 1px);     /* commit subject in the details panel */
+  --dg-font-size-body: calc(12.5 * var(--dg-u));                    /* commit body in the details panel */
+  --dg-font-size-mono-small: calc(var(--dg-font-size-mono) - 0.5px); /* hashes in rows, command ticker */
+  --dg-image-checker-a: var(--dg-island-bg);                          /* image diff: checkerboard behind transparent pixels */
+  --dg-image-checker-b: color-mix(in srgb, var(--dg-text) 12%, var(--dg-island-bg));
+  --dg-image-checker-size: round(calc(8 * var(--dg-u)), 1px);
+  --dg-image-grip-size: round(calc(14 * var(--dg-u)), 1px);           /* image diff: handle on the swipe divider */
+  --dg-history-row-height: round(calc(44 * var(--dg-u)), 1px);        /* File history: one commit of the list (two lines) */
+  --dg-history-list-width: round(calc(380 * var(--dg-u)), 1px);       /* File history: the left column (picker and commits) */
+}

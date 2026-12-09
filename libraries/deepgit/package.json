@@ -1,0 +1,26 @@
+{
+  "name": "@uulcs/deepgit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepGit UI primitives (SolidJS): buttons, overlays, trees, git widgets.",
+  "main": "src/index.ts",
+  "uulcs": {
+    "displayName": "DeepGit",
+    "source": {
+      "repo": "prometeo-deepgit",
+      "path": "src/components/ui",
+      "commit": "b508a59"
+    },
+    "framework": "solid",
+    "originalFramework": "solid",
+    "accent": "#4A86FF"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.20",
+    "@codemirror/view": "^6.44.2"
+  }
+}
