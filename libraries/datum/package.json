@@ -1,0 +1,30 @@
+{
+  "name": "@uulcs/datum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Datum (database client) component library: UI kit and presentational shell. SolidJS.",
+  "main": "src/index.ts",
+  "uulcs": {
+    "displayName": "Datum",
+    "source": {
+      "repo": "prometeo-datagrip",
+      "path": "src/components",
+      "commit": "ca302d6"
+    },
+    "framework": "solid",
+    "originalFramework": "solid",
+    "accent": "#4A86FF"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.20",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2"
+  }
+}

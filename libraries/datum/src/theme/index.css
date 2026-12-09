@@ -1,0 +1,27 @@
+/* Datum theme. Storybook scopes this file (and every file it imports) to html.lib-datum automatically.
+   Load order is the one of the original app (src/index.tsx): fonts, metrics, dark, light, tokens-extra, app, ui, shell, appearance.
+   grid.css, value.css and editor.css were imported by their components in the app (grid/, grid/value/, editor/); here they
+   follow shell.css so a host loads the whole theme from one file. */
+@import "./fonts.css";
+@import "./metrics.css";
+@import "./dark.css";
+@import "./light.css";
+@import "./styles/tokens-extra.css";
+@import "./styles/app.css";
+@import "./styles/ui.css";
+@import "./styles/shell.css";
+@import "./styles/grid.css";
+@import "./styles/value.css";
+@import "./styles/editor.css";
+@import "./styles/tint.css"; /* not in the app's list: its rules came from features/explorer/explorer.css */
+@import "./appearance.css";
+
+/* Tokens the app's settings store (state/settings.ts) writes inline on <html> at runtime. Defaults = DEFAULT_SETTINGS
+   (editor font 13px, line height 1.2, no data source tint, Inter). configureDatum() (src/internal/settings.ts) overrides them. */
+:root {
+  --dg-editor-font-size: 13px;
+  --dg-editor-line-pitch: 22px; /* round(22 * fontSize/13 * lineHeight/1.2) */
+  --dg-editor-cell: 8px; /* monospace advance at 13px */
+  --dg-ds-tint-k: 0; /* data source tint strength: 0 = off (dataSourceColors false), 1 = the theme default */
+  --dg-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

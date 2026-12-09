@@ -1,0 +1,1206 @@
+/* UI kit (src/components/ui). Only --dg-* tokens; no hard-coded colors except shadows. */
+
+.dg-icon {
+  display: block;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------------------------------------------------------------- ActionButton */
+.dg-action-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dg-action-button-radius);
+  background: transparent;
+  cursor: default;
+}
+.dg-action-button:hover:not(.dg-disabled) {
+  background: var(--dg-action-button-hover-bg);
+}
+.dg-action-button:active:not(.dg-disabled) {
+  background: var(--dg-action-button-pressed-bg);
+}
+.dg-action-button.dg-selected {
+  background: var(--dg-toolwindow-button-selected-bg);
+}
+.dg-action-button.dg-disabled .dg-icon {
+  opacity: 0.4;
+}
+.dg-action-button-arrow {
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  width: 0;
+  height: 0;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  border-top: 2px solid var(--dg-icon);
+  transform: rotate(-45deg) scale(1.2);
+}
+/* toolbar that collapses what does not fit into a "»" button (overflowToolbar) */
+.dg-ovf {
+  min-width: 0;
+  overflow: hidden;
+}
+.dg-ovf > [data-ovf] {
+  display: none !important;
+}
+.dg-ovf-more {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  color: var(--dg-text);
+  font: 14px / 1 var(--dg-font-ui, sans-serif);
+}
+.dg-ovf-more[hidden] {
+  display: none;
+}
+.dg-toolbar-sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin-left: 1px;
+  background: var(--dg-toolbar-group-sep);
+}
+
+/* ---------------------------------------------------------------- Button */
+.dg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--dg-control-height);
+  min-width: var(--dg-button-min-width);
+  padding: 0 var(--dg-button-padding-x);
+  border: 1px solid var(--dg-button-border);
+  border-radius: var(--dg-button-radius);
+  background: var(--dg-button-bg);
+  color: var(--dg-button-fg);
+  cursor: default;
+  white-space: nowrap;
+}
+.dg-button:hover:not(:disabled) {
+  background: var(--dg-accent-wash-soft);
+  border-color: var(--dg-accent-border);
+}
+.dg-button:active:not(:disabled) {
+  background: var(--dg-accent-wash);
+}
+.dg-button:focus-visible {
+  border-color: var(--dg-focus-ring);
+  box-shadow: 0 0 0 1px var(--dg-focus-ring);
+}
+.dg-button:disabled {
+  color: var(--dg-button-disabled-fg);
+  border-color: var(--dg-button-disabled-border);
+}
+.dg-button-primary:disabled {
+  background-image: none;
+  background-color: var(--dg-neutral-wash);
+}
+.dg-button-primary {
+  background: var(--dg-button-primary-bg);
+  background-image: linear-gradient(135deg, var(--dg-accent-grad-from), var(--dg-accent-grad-to));
+  border-color: var(--dg-button-primary-border);
+  color: var(--dg-button-primary-fg);
+}
+.dg-button-primary:hover:not(:disabled) {
+  background: var(--dg-button-primary-hover-bg);
+  background-image: linear-gradient(135deg, var(--dg-accent-grad-hover-from), var(--dg-accent-grad-hover-to));
+  border-color: var(--dg-button-primary-hover-bg);
+}
+.dg-button-primary:active:not(:disabled) {
+  background: var(--dg-button-primary-pressed-bg);
+  background-image: linear-gradient(135deg, var(--dg-accent-grad-pressed-from), var(--dg-accent-grad-pressed-to));
+  border-color: var(--dg-button-primary-pressed-bg);
+}
+.dg-button-primary:focus-visible {
+  box-shadow: 0 0 0 1px var(--dg-button-primary-focus-inner), 0 0 0 3px var(--dg-focus-ring);
+}
+
+/* ---------------------------------------------------------------- TextField */
+.dg-textfield {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--dg-control-height);
+  min-width: var(--dg-input-min-width);
+  padding: var(--dg-input-padding);
+  background: var(--dg-input-bg);
+  border: 1px solid var(--dg-input-border);
+  border-radius: var(--dg-input-radius);
+}
+.dg-textfield input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--dg-input-fg);
+}
+.dg-textfield input::placeholder {
+  color: var(--dg-input-placeholder);
+}
+.dg-textfield:focus-within {
+  border-color: var(--dg-input-focus-border);
+  box-shadow: inset 0 0 0 1px var(--dg-input-focus-border), 0 0 0 3px var(--dg-accent-wash);
+}
+.dg-textfield.dg-error {
+  border-color: var(--dg-input-error-border);
+  box-shadow: inset 0 0 0 1px var(--dg-input-error-border), 0 0 0 3px var(--dg-danger-wash);
+}
+.dg-textfield.dg-disabled {
+  border-color: var(--dg-input-disabled-border);
+  color: var(--dg-text-disabled);
+}
+.dg-textfield-affix {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- Checkbox */
+.dg-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dg-checkbox-gap);
+  cursor: default;
+}
+.dg-checkbox-box {
+  position: relative;
+  flex: none;
+  width: var(--dg-checkbox-size);
+  height: var(--dg-checkbox-size);
+  border: 1px solid var(--dg-checkbox-border);
+  border-radius: var(--dg-checkbox-radius);
+  background: var(--dg-checkbox-bg);
+  color: var(--dg-checkbox-check);
+}
+.dg-checkbox-box svg {
+  position: absolute;
+  inset: -1px;
+}
+.dg-checkbox.dg-checked .dg-checkbox-box {
+  background: var(--dg-checkbox-selected-bg);
+  border-color: var(--dg-checkbox-selected-border);
+}
+.dg-checkbox:focus-visible .dg-checkbox-box {
+  box-shadow: 0 0 0 2px var(--dg-checkbox-focus);
+}
+.dg-checkbox.dg-disabled {
+  color: var(--dg-text-disabled);
+}
+.dg-checkbox.dg-disabled .dg-checkbox-box {
+  background: var(--dg-checkbox-disabled-bg);
+  border-color: var(--dg-checkbox-disabled-border);
+  color: var(--dg-checkbox-disabled-check);
+}
+
+/* ---------------------------------------------------------------- ComboBox */
+.dg-combo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: var(--dg-control-height);
+  padding: var(--dg-combo-padding);
+  background: var(--dg-combo-bg);
+  border: 1px solid var(--dg-input-border);
+  border-radius: var(--dg-input-radius);
+  text-align: left;
+  cursor: default;
+}
+.dg-combo:focus-visible {
+  border-color: var(--dg-input-focus-border);
+  box-shadow: inset 0 0 0 1px var(--dg-input-focus-border), 0 0 0 3px var(--dg-accent-wash);
+}
+.dg-combo-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dg-combo-text.dg-placeholder {
+  color: var(--dg-input-placeholder);
+}
+.dg-combo-arrow {
+  display: flex;
+  flex: none;
+  opacity: 0.9;
+}
+.dg-combo.dg-disabled {
+  color: var(--dg-text-disabled);
+}
+
+/* ---------------------------------------------------------------- Tabs (Islands pills) */
+.dg-tabs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dg-tabs-list {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 7px;
+  overflow: hidden;
+}
+.dg-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--dg-tab-pill-height);
+  padding: 0 3px 0 var(--dg-tab-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--dg-tab-pill-radius);
+  color: var(--dg-tab-inactive-fg);
+  white-space: nowrap;
+}
+.dg-tab:hover:not(.dg-selected) {
+  background: var(--dg-accent-wash-soft);
+  color: var(--dg-tab-fg);
+}
+.dg-tab.dg-selected {
+  color: var(--dg-tab-fg);
+  background: var(--dg-tab-selected-inactive-bg);
+  border-color: var(--dg-tab-selected-inactive-border);
+}
+/* Focused island: the selected tab gets the blue pill and a 2px accent -> violet underline (no layout shift). */
+.dg-island:focus-within .dg-tab.dg-selected,
+.dg-tabs-focused .dg-tab.dg-selected {
+  background: var(--dg-tab-selected-bg);
+  border-color: var(--dg-tab-selected-border);
+  color: var(--dg-tab-active-fg);
+}
+.dg-island:focus-within .dg-tab.dg-selected::after,
+.dg-tabs-focused .dg-tab.dg-selected::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--dg-tab-underline), var(--dg-special));
+  pointer-events: none;
+}
+.dg-tab-title {
+  margin: 0 4px;
+}
+.dg-tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.dg-tab:hover .dg-tab-close,
+.dg-tab.dg-selected .dg-tab-close,
+.dg-tab-pin {
+  opacity: 1;
+}
+.dg-tab-close:hover {
+  background: var(--dg-tab-close-hover-bg);
+}
+/* modified tab: a dot in the close slot, the × only while the pointer is over the button */
+.dg-tab-close.dg-tab-modified {
+  opacity: 1;
+}
+.dg-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dg-tab-modified-dot);
+}
+.dg-tab-modified .dg-tab-x,
+.dg-tab-modified:hover .dg-tab-dot {
+  display: none;
+}
+.dg-tab-modified:hover .dg-tab-x {
+  display: block;
+}
+
+/* editor strip: 40px + 1px border, pills 28px */
+.dg-tabs-editor {
+  height: 41px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--dg-tabs-border);
+}
+
+
+/* result tabs (Database Output header): same 28px pills as the editor tabs, without the strip border */
+.dg-tabs-result .dg-tabs-list {
+  gap: 7px;
+}
+.dg-tabs-result .dg-tab-title {
+  margin: 0 7px 0 4px;
+}
+
+/* dialog pages: text pills */
+.dg-tabs-dialog .dg-tabs-list {
+  gap: 8px;
+}
+.dg-tabs-dialog .dg-tab {
+  height: 26px;
+  padding: 0 8px;
+}
+.dg-tabs-dialog .dg-tab-title {
+  margin: 0;
+}
+.dg-tabs-dialog .dg-tab.dg-selected {
+  background: var(--dg-tab-selected-bg);
+  border-color: var(--dg-tab-selected-border);
+  color: var(--dg-tab-active-fg);
+}
+
+/* ---------------------------------------------------------------- Splitter */
+.dg-splitter {
+  flex: none;
+  position: relative;
+  z-index: 5;
+}
+.dg-splitter:hover {
+  background: var(--dg-accent-wash);
+}
+.dg-splitter-vertical {
+  width: var(--dg-gap);
+  cursor: col-resize;
+}
+.dg-splitter-horizontal {
+  height: var(--dg-gap);
+  cursor: row-resize;
+}
+
+/* ---------------------------------------------------------------- Menu / list popup */
+.dg-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100; /* above .dg-dialog-overlay (2000): menus and combos open from dialogs */
+}
+.dg-menu {
+  position: fixed;
+  z-index: 2101;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 8px);
+  overflow-y: auto;
+  padding: 4px 6px 5px;
+  background: var(--dg-menu-bg);
+  background-image: linear-gradient(to bottom, var(--dg-dialog-glow), transparent 56px);
+  border: 1px solid var(--dg-menu-border);
+  border-radius: var(--dg-popup-radius);
+  box-shadow: var(--dg-menu-shadow), 0 0 0 1px var(--dg-accent-wash-soft);
+  white-space: nowrap;
+}
+.dg-menu-row {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 24px;
+  margin: 1px 0;
+  padding: 0 5px 0 8px;
+  border-radius: var(--dg-menu-selection-radius);
+}
+.dg-menu-row.dg-active:not(.dg-disabled) {
+  background: var(--dg-list-selection-bg);
+  color: var(--dg-list-selection-fg);
+}
+.dg-menu-row.dg-disabled {
+  color: var(--dg-text-disabled);
+}
+.dg-menu-row.dg-disabled .dg-icon {
+  opacity: 0.4;
+}
+.dg-menu-icon {
+  display: flex;
+  flex: none;
+  width: 16px;
+  margin-right: 5px;
+}
+.dg-menu-label {
+  flex: 1;
+}
+/* numbered list popups (Theme…, Quick Switch Scheme): grey digit instead of the icon */
+.dg-menu-number {
+  flex: none;
+  width: 16px;
+  margin-right: 5px;
+  color: var(--dg-menu-accelerator-fg);
+}
+.dg-menu-row.dg-active:not(.dg-disabled) .dg-menu-number {
+  color: inherit;
+}
+.dg-menu-badge {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--dg-accent-grad-from), var(--dg-accent-grad-to));
+  color: var(--dg-text-over-accent);
+  font-size: 11px;
+  line-height: 15px;
+}
+.dg-menu-shortcut {
+  padding-left: var(--dg-menu-shortcut-gap);
+  color: var(--dg-menu-accelerator-fg);
+}
+.dg-menu-row.dg-disabled .dg-menu-shortcut {
+  color: var(--dg-text-disabled);
+}
+.dg-menu-trailing {
+  display: flex;
+  flex: none;
+  margin-left: 14px;
+  border-radius: 4px;
+}
+.dg-menu-trailing:hover {
+  background: var(--dg-toolbar-button-hover-bg);
+}
+.dg-menu-arrow {
+  display: flex;
+  flex: none;
+  margin-left: 24px;
+  opacity: 0.9;
+}
+.dg-menu-sep {
+  position: relative;
+  flex: none;
+  height: var(--dg-menu-separator-height);
+}
+.dg-menu-sep::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 4px;
+  height: 1px;
+  background: var(--dg-popup-separator);
+}
+.dg-menu-header {
+  flex: none;
+  padding: 5px 8px 3px 17px;
+  color: var(--dg-popup-separator-fg);
+  font-size: var(--dg-font-size-medium);
+  line-height: 15px;
+}
+.dg-menu-hint {
+  flex: none;
+  /* wraps within the width the items give the menu (it never widens it) */
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 17px 8px;
+  color: var(--dg-popup-separator-fg);
+  font-size: var(--dg-font-size-medium);
+  line-height: 15px;
+  white-space: normal;
+}
+.dg-menu-title {
+  flex: none;
+  padding: 6px 0 11px;
+  text-align: center;
+  font-weight: var(--dg-font-ui-weight-title);
+  line-height: 16px;
+}
+.dg-menu-compact {
+  padding: 4px 8px;
+}
+.dg-menu-compact .dg-menu-row {
+  height: var(--dg-menu-compact-row-height);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- Tooltip */
+.dg-tooltip {
+  position: fixed;
+  z-index: 3000;
+  max-width: 420px;
+  padding: 7px 12px 8px;
+  border-radius: var(--dg-tooltip-radius);
+  background: var(--dg-tooltip-bg);
+  border: 1px solid var(--dg-tooltip-border);
+  color: var(--dg-tooltip-fg);
+  line-height: 17px;
+  pointer-events: none;
+  box-shadow: var(--dg-menu-shadow);
+}
+.dg-tooltip-shortcut {
+  margin-left: 9px;
+  color: var(--dg-tooltip-shortcut-fg);
+}
+.dg-tooltip-desc {
+  color: var(--dg-tooltip-info-fg);
+}
+.dg-tooltip-mono {
+  font-family: var(--dg-font-mono);
+  font-size: var(--dg-editor-font-size);
+}
+.dg-tooltip-mono .dg-tooltip-desc {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- Notifications */
+.dg-notifications {
+  position: fixed;
+  right: 14px;
+  bottom: calc(var(--dg-statusbar-height) + 8px);
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: var(--dg-notification-width);
+}
+.dg-notification {
+  /* severity: set by the kind below (info is the default); the toast is a wash of it over the notification surface */
+  --dg-sev: var(--dg-info);
+  --dg-sev-fg: var(--dg-info-fg);
+  --dg-sev-bg: var(--dg-notification-info-bg);
+  --dg-sev-border: var(--dg-notification-info-border);
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 13px 16px;
+  border-radius: var(--dg-notification-radius);
+  background: var(--dg-sev-bg);
+  color: var(--dg-notification-fg);
+  box-shadow: inset 4px 0 0 var(--dg-sev), 0 0 0 1px var(--dg-sev-border), var(--dg-menu-shadow);
+  line-height: 17px;
+}
+.dg-notification-success,
+.dg-ntf-row.dg-ntf-success {
+  --dg-sev: var(--dg-success);
+  --dg-sev-fg: var(--dg-success-fg);
+  --dg-sev-bg: var(--dg-notification-success-bg);
+  --dg-sev-border: var(--dg-notification-success-border);
+}
+.dg-notification-warning,
+.dg-ntf-row.dg-ntf-warning {
+  --dg-sev: var(--dg-warning);
+  --dg-sev-fg: var(--dg-warning-fg);
+  --dg-sev-bg: var(--dg-notification-warning-bg);
+  --dg-sev-border: var(--dg-notification-warning-border);
+}
+.dg-notification-error,
+.dg-ntf-row.dg-ntf-error {
+  --dg-sev: var(--dg-danger);
+  --dg-sev-fg: var(--dg-danger-fg);
+  --dg-sev-bg: var(--dg-notification-error-bg);
+  --dg-sev-border: var(--dg-notification-error-border);
+}
+.dg-notification-title {
+  color: var(--dg-sev-fg);
+}
+/* Notifications tool window: the same severity as a tinted row with an edge */
+.dg-ntf-row {
+  --dg-sev: var(--dg-info);
+  --dg-sev-fg: var(--dg-info-fg);
+  --dg-sev-bg: var(--dg-notification-info-bg);
+  background: var(--dg-sev-bg);
+  box-shadow: inset 3px 0 0 var(--dg-sev);
+}
+.dg-ntf-row .dg-ntf-title {
+  color: var(--dg-sev-fg);
+}
+.dg-notification-icon {
+  margin-top: 1px;
+}
+.dg-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+.dg-notification-title {
+  font-weight: var(--dg-font-ui-weight-title);
+  line-height: 18px;
+  margin-bottom: 2px;
+}
+.dg-notification-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+}
+.dg-notification-close {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  height: 16px;
+  visibility: hidden;
+}
+.dg-notification-close > span {
+  display: flex;
+  opacity: 0.7;
+}
+.dg-notification-close > span:hover {
+  opacity: 1;
+}
+.dg-notification:hover .dg-notification-close {
+  visibility: visible;
+}
+.dg-link {
+  color: var(--dg-notification-link);
+}
+
+/* ---------------------------------------------------------------- Dialog */
+.dg-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dg-dialog-overlay);
+}
+.dg-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  background: var(--dg-dialog-bg);
+  /* the top glow: accent from above, violet in the top-right corner. Both fade to transparent inside their box (the
+     violet one is a radial that dies out on every side), so no edge shows where the image ends, even in tall dialogs */
+  background-image: linear-gradient(to bottom, var(--dg-dialog-glow), transparent 84px), radial-gradient(ellipse 70% 110px at 100% 0, var(--dg-dialog-glow-2), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 84px, 100% 110px;
+  border: 1px solid var(--dg-popup-border);
+  border-radius: var(--dg-dialog-radius);
+  box-shadow: var(--dg-menu-shadow), 0 0 0 1px var(--dg-accent-wash-soft);
+  overflow: hidden;
+}
+/* 2px accent -> violet line along the top edge; absolute, so nothing moves */
+.dg-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dg-accent), var(--dg-special));
+  pointer-events: none;
+  z-index: 1;
+}
+.dg-dialog-titlebar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--dg-dialog-titlebar-height);
+  padding: 0 8px 0 16px;
+}
+.dg-dialog-title {
+  flex: 1;
+  font-weight: var(--dg-font-ui-weight-title);
+}
+.dg-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.dg-dialog-close:hover {
+  background: var(--dg-action-button-hover-bg);
+}
+.dg-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 16px 16px;
+}
+.dg-dialog-body.dg-flush {
+  padding: 0;
+}
+.dg-dialog-footer {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  padding: 11px 15px; /* measured on DataGrip: 1px border + 11 + 28px buttons + 11 = 51px (Settings and Data Sources) */
+  border-top: 1px solid var(--dg-border);
+}
+.dg-dialog-footer-left {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- Speed search + Tree */
+.dg-speedsearch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 116px;
+  height: var(--dg-control-height);
+  padding: 0 6px;
+  background: var(--dg-speedsearch-bg);
+  border: 1px solid var(--dg-accent);
+  border-radius: var(--dg-input-radius);
+}
+.dg-speedsearch-text {
+  flex: 1;
+}
+.dg-speedsearch.dg-nomatch .dg-speedsearch-text {
+  color: var(--dg-speedsearch-error-fg);
+}
+.dg-speedsearch-filter {
+  display: flex;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+.dg-speedsearch-filter.dg-on {
+  background: var(--dg-action-button-selected-bg);
+  opacity: 1;
+}
+mark.dg-search-match {
+  background: var(--dg-warning-wash-strong);
+  color: inherit;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--dg-warning-border);
+}
+
+.dg-tree {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 5px 12px 4px;
+  color: var(--dg-tree-fg);
+}
+.dg-tree-inner {
+  position: relative;
+}
+.dg-tree-search {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 0;
+}
+.dg-tree-search > .dg-speedsearch {
+  position: absolute;
+  top: -2px;
+  left: -4px;
+}
+.dg-tree-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  border-radius: var(--dg-tree-selection-radius);
+  white-space: nowrap;
+}
+.dg-tree-row.dg-selected {
+  background: var(--dg-tree-selection-inactive-bg);
+  color: var(--dg-tree-selection-inactive-fg);
+}
+.dg-tree:focus-within .dg-tree-row.dg-selected {
+  background: var(--dg-tree-selection-bg);
+  color: var(--dg-tree-selection-fg);
+  box-shadow: inset 2px 0 0 var(--dg-selection-edge);
+}
+.dg-tree-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+}
+.dg-tree-icon {
+  margin-right: 6px;
+}
+.dg-tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-tree-hint {
+  margin-left: 7px;
+  color: var(--dg-tree-secondary-fg);
+  font-size: var(--dg-font-size-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-tree-badge {
+  margin-left: 6px;
+  padding: 0 3px;
+  border: 1px solid var(--dg-neutral-border);
+  border-radius: 3px;
+  background: var(--dg-neutral-wash);
+  color: var(--dg-tree-secondary-fg);
+  font-size: var(--dg-font-size-small);
+  line-height: 17px;
+}
+.dg-tree-error {
+  margin-left: 7px;
+  color: var(--dg-tree-error-fg);
+  font-size: var(--dg-font-size-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-tree-empty {
+  padding: 8px;
+  color: var(--dg-text-secondary);
+}
+.dg-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--dg-spinner-track);
+  border-top-color: var(--dg-accent);
+  border-radius: 50%;
+  animation: dg-spin 0.8s linear infinite;
+}
+@keyframes dg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* <Loading>: spinner + phase lines. Laid out from the start, invisible until the delay passed (no jump when it shows). */
+.dg-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px;
+  color: var(--dg-text-secondary);
+  font: var(--dg-font-size-medium, 13px) / 20px var(--dg-font-ui, "Inter", sans-serif);
+  pointer-events: none;
+  visibility: hidden;
+}
+.dg-loading.dg-loading-on {
+  visibility: visible;
+}
+.dg-loading-compact {
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  justify-content: flex-start;
+  padding: 0;
+}
+.dg-loading-lines {
+  width: 340px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dg-loading-compact .dg-loading-lines {
+  width: auto;
+}
+.dg-loading-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  white-space: nowrap;
+}
+.dg-loading-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+.dg-loading-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-loading-running {
+  color: var(--dg-text);
+}
+.dg-loading-done .dg-loading-mark {
+  color: var(--dg-success-fg);
+}
+.dg-loading-failed,
+.dg-loading-failed .dg-loading-mark {
+  color: var(--dg-text-error);
+}
+.dg-loading-ms {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dg-loading {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .dg-loading.dg-loading-on {
+    opacity: 1;
+  }
+}
+
+/* main menu bar dropdowns (Swing-style: tighter insets, full-bleed separators) */
+.dg-menu-bar-menu {
+  padding-top: 4px;
+}
+.dg-menu-bar-menu .dg-menu-row {
+  padding-left: 5px;
+}
+.dg-menu-bar-menu .dg-menu-icon {
+  margin-right: 4px;
+}
+.dg-menu-bar-menu .dg-menu-sep {
+  height: 3px; /* Swing bar menus: 29px pitch across a separator versus 26px between rows */
+}
+.dg-menu-bar-menu .dg-menu-sep::after {
+  left: -6px;
+  right: -6px;
+  top: 1px;
+}
+.dg-menu-bar-menu .dg-menu-label u,
+.dg-menubar-item u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 12-spoke busy spinner (DataGrip's AnimatedIcon): size it with width/height, color with `color` */
+.dg-spokes {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%280 8 8%29' opacity='1.0'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2830 8 8%29' opacity='0.93'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2860 8 8%29' opacity='0.86'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2890 8 8%29' opacity='0.79'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28120 8 8%29' opacity='0.72'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28150 8 8%29' opacity='0.65'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28180 8 8%29' opacity='0.58'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28210 8 8%29' opacity='0.51'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28240 8 8%29' opacity='0.44'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28270 8 8%29' opacity='0.37'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28300 8 8%29' opacity='0.3'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28330 8 8%29' opacity='0.23'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%280 8 8%29' opacity='1.0'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2830 8 8%29' opacity='0.93'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2860 8 8%29' opacity='0.86'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%2890 8 8%29' opacity='0.79'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28120 8 8%29' opacity='0.72'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28150 8 8%29' opacity='0.65'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28180 8 8%29' opacity='0.58'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28210 8 8%29' opacity='0.51'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28240 8 8%29' opacity='0.44'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28270 8 8%29' opacity='0.37'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28300 8 8%29' opacity='0.3'/%3E%3Crect x='7.3' y='0.9' width='1.4' height='3.8' rx='.7' transform='rotate%28330 8 8%29' opacity='0.23'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  animation: dg-spokes-spin 1s steps(12) infinite;
+}
+@keyframes dg-spokes-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------- On-screen display ("UI scale 120%") */
+.dg-osd {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 2500;
+  transform: translate(-50%, -50%);
+  padding: 10px 20px;
+  border-radius: var(--dg-notification-radius);
+  background: var(--dg-tooltip-bg);
+  border: 1px solid var(--dg-tooltip-border);
+  color: var(--dg-tooltip-fg);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--dg-menu-shadow);
+}
+
+/* ---------------------------------------------------------------- Copy button (errors, version info) */
+.dg-copy-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: default;
+  opacity: 0.75;
+}
+.dg-copy-btn:hover,
+.dg-copy-btn:focus-visible,
+.dg-copy-btn.dg-copy-done,
+.dg-copy-btn.dg-copy-failed {
+  opacity: 1;
+}
+.dg-copy-btn:focus-visible {
+  outline: 1px solid var(--dg-focus-ring);
+  outline-offset: 1px;
+}
+/* the "Copied" announcement for screen readers (the visible label is aria-hidden) */
+.dg-copy-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.dg-copy-label {
+  font-size: var(--dg-font-size-small, 12px);
+  line-height: 16px;
+}
+.dg-copy-failed .dg-copy-label {
+  color: var(--dg-text-error);
+}
+
+/* ---------------------------------------------------------------- Selectable text: errors can be selected and copied
+   (the body is user-select: none, so every error area opts back in; the native context menu then offers Copy). */
+.dg-notification-title,
+.dg-notification-body,
+.dg-ntf-title,
+.dg-ntf-text,
+.dgc-banner-text,
+.ds-footer-error,
+.ds-error-text,
+.ds-balloon-body,
+.dgse-error,
+.dgr-error,
+.dgf-prompt-error,
+.dg-explorer-prompt-error,
+.dgi-error,
+.dgi-problem-error,
+.dgd-error,
+.dgu-error,
+.sd-error,
+.dgo-line {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.dg-notification-error .dg-notification-body,
+.dg-notification-error .dg-notification-title {
+  overflow-wrap: anywhere;
+}
+.dg-notification-copy {
+  margin-top: 1px;
+  color: var(--dg-notification-fg);
+}
+
+/* An error text with its copy button on the right. */
+.dg-errnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.dg-errnote > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.dg-errnote > .dg-copy-btn {
+  margin-top: 1px;
+}
+
+/* ---------------------------------------------------------------- About dialog */
+.dg-about {
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  line-height: 20px;
+  border-top: 1px solid var(--dg-border);
+}
+/* left: the mark, large, on a soft accent -> violet wash (the same two hues as the dialog glow) */
+.dg-about-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 46%, var(--dg-accent-wash), transparent 68%),
+    linear-gradient(160deg, transparent 40%, var(--dg-special-wash-soft));
+  border-right: 1px solid var(--dg-border);
+}
+.dg-about-logo {
+  flex: none;
+  width: 136px;
+  height: 136px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dg-about-main {
+  min-width: 0;
+  padding: 22px 24px 18px;
+}
+.dg-about-name {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: var(--dg-font-ui-weight-title);
+}
+.dg-about-tagline {
+  color: var(--dg-text-secondary);
+}
+.dg-about-rows {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-content: start;
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--dg-border);
+  /* room for the six rows before the info resource resolves, so the dialog does not grow when it does */
+  min-height: calc(6 * 20px + 5 * 4px + 14px);
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.dg-about-rows dt {
+  color: var(--dg-text-secondary);
+}
+.dg-about-rows dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- Popups: accent glow at the top and a 2px accent -> violet edge */
+/* Search Everywhere, Recent Files and the console history are feature popups with their own sheets; `:root[data-theme]`
+   gives these rules the weight to win over their `background` shorthand. Only images and an inset line: nothing moves. */
+:root[data-theme] .dgn-popup,
+:root[data-theme] .dgrf-popup,
+:root[data-theme] .dgc-h {
+  background-image: linear-gradient(to bottom, var(--dg-dialog-glow), transparent 72px), radial-gradient(ellipse 65% 96px at 100% 0, var(--dg-dialog-glow-2), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 72px, 100% 96px;
+  box-shadow: inset 0 2px 0 var(--dg-accent-border), var(--dg-popup-shadow), 0 0 0 1px var(--dg-accent-wash-soft);
+}
+
+/* ---------------------------------------------------------------- Tree icons: the hue of the family each kind belongs to */
+/* The icons are static SVG images, so they are tinted with a filter chain (grayscale, sepia, hue-rotate, saturate),
+   which keeps their light and dark parts. The chains are tokens (--dg-ico-filter-*, tuned per theme in tokens-extra.css).
+   The key icons (gold / blue), the data source brand icons and the error icon keep their own colours. */
+.dg-ico-table { filter: var(--dg-ico-filter-table); }
+.dg-ico-view { filter: var(--dg-ico-filter-view); }
+.dg-ico-schema { filter: var(--dg-ico-filter-schema); }
+.dg-ico-column { filter: var(--dg-ico-filter-column); }
+.dg-ico-index { filter: var(--dg-ico-filter-index); }
+.dg-ico-routine { filter: var(--dg-ico-filter-routine); }
+.dg-ico-misc { filter: var(--dg-ico-filter-misc); }
+
+/* ---------------------------------------------------------------- Text on a wash */
+/* Muted and secondary text is too weak on a coloured wash. Inside these elements it takes the stronger
+   value, so every line of a selected row, a menu row or a toast reads at 4.5:1 or more (colors.test.ts). */
+.dg-tree-row.dg-selected,
+.dg-menu-row.dg-active,
+.dg-notification,
+.dg-ntf-row,
+.dg-tab.dg-selected {
+  --dg-text-muted: var(--dg-text-muted-on-wash);
+  --dg-text-secondary: var(--dg-text-muted-on-wash);
+  --dg-tree-secondary-fg: var(--dg-text-muted-on-wash);
+  --dg-menu-accelerator-fg: var(--dg-text-muted-on-wash);
+}
+
+/* ---------------------------------------------------------------- Smooth state changes (not under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .dg-button,
+  .dg-tab,
+  .dg-textfield,
+  .dg-combo,
+  .dg-splitter {
+    transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-spokes,
+  .dg-spinner {
+    animation-duration: 2.4s; /* the busy indicators slow down; they still say "working" */
+  }
+}

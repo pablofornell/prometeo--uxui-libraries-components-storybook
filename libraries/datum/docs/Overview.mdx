@@ -1,0 +1,155 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  Callout,
+  ColorSwatches,
+  ComponentList,
+  LibraryHeader,
+  SpacingScale,
+  SpecTable,
+  TypeScale,
+} from '../../../.storybook/blocks';
+
+<Meta title="Datum/Overview" />
+
+<LibraryHeader id="datum">
+  The UI of Datum, a lightweight database client styled after DataGrip's Islands theme, as SolidJS components.
+</LibraryHeader>
+
+Datum (`prometeo-datagrip`) is a Tauri desktop app for browsing and editing databases. This library holds its UI
+kit, its IDE shell made presentational, the virtualized data grid with the value viewer, and the CodeMirror SQL
+editor, all with the original markup, `--dg-*` tokens, fonts and 346 icons. The app's stores and Tauri calls were
+replaced by props, callbacks and three small modules (actions, settings, theme).
+
+## Components
+
+<ComponentList id="datum" />
+
+<SpecTable
+  head={["Group", "What it covers"]}
+  rows={[
+    ["Primitives", "Button, ActionButton, Checkbox, ComboBox, CopyButton, TextField, Icon (searchable gallery), Loading, SpeedSearch"],
+    ["Overlays", "Dialog, Menu (context, dropdown, menu bar, mnemonics, numbered popups), Notification, Osd, Tooltip"],
+    ["Navigation · Layout", "Tabs (editor, result, dialog), Tree (lazy, multi-select, speed search), Splitter"],
+    ["Shell", "Shell, MainToolbar, StatusBar, ToolWindowPanel, EditorArea, Placeholders, AboutDialog and the full Workbench composition"],
+    ["Grid", "DataGrid (100 000 virtualized rows, editing, pending changes, sort, filter, transpose, text view, foreign keys) and its toolbar, find, filter, menu, side panel and value viewer pieces"],
+    ["Editor", "SqlEditor: PostgreSQL, MySQL, SQLite, Oracle; completion, inspections and navigation from a SchemaSnapshot"],
+  ]}
+/>
+
+## Using it
+
+```tsx
+import {
+  MenuHost, TooltipHost, NotificationHost, OsdHost,
+  registerAction, configureDatum, DataGrid, SqlEditor,
+} from '@uulcs/datum';
+
+// Once, near the app root: openMenu, tip, notify and showOsd render through these hosts.
+<>
+  <App />
+  <MenuHost />
+  <TooltipHost />
+  <NotificationHost />
+  <OsdHost />
+</>;
+
+// Menu items and ActionButtons that name an action id read title, shortcut and state from the registry.
+registerAction({ id: 'sql.execute', title: 'Execute', shortcut: 'Ctrl+Enter', run: () => execute() });
+
+// App settings without persistence: updates the reactive settings and the data-* / --dg-* switches on <html>.
+configureDatum({ compactMode: true, treeIndentGuides: true, sqlKeywordCase: 'upper' });
+```
+
+- **Theme.** Load `src/theme/index.css` once (fonts, tokens and every component sheet, in the app's order). It
+  reads `<html data-theme="dark | light">`; `Icon` switches to the `_dark` artwork through the same attribute.
+- **Shell.** `Shell` lays out the left, right and bottom docks around the editor from size props; `MainToolbar`,
+  `StatusBar`, `ToolWindowPanel` and `EditorArea` take their state as props and report through callbacks.
+- **Grid.** `DataGrid` takes `columns`, `rowCount` and `getRow(i)`, reports through `onSubmit`, `onSelectionChange`
+  and an imperative `apiRef`. Pending-change SQL comes from the pure builder (`previewSql`, `generateRowSql`).
+- **Editor.** `SqlEditor` takes `value`, `dialect` and an optional `SchemaSnapshot`; the host runs statements from
+  `onExecute` and reports back with `errors` and `execMarks`.
+- **Files.** The value viewer has no file access of its own: pass `onSaveValueFile` / `onLoadValueFile` to
+  `DataGrid` (or `onSaveFile` / `onLoadFile` to `ValueEditor`), or the buttons stay hidden.
+
+The stories mount the four hosts and sample actions with the `withHosts` decorator and use a seeded "shop"
+schema (`src/storybook/shopData.ts`).
+
+## Theming
+
+Every color is a `--dg-*` custom property defined for `:root[data-theme="dark"]` and `[data-theme="light"]`.
+Switch **Theme** in the toolbar to compare. The sets below are the ones a host needs most; the full list lives in
+`src/theme/dark.css`, `light.css` and `metrics.css`.
+
+<ColorSwatches
+  title="Surfaces"
+  library="datum"
+  include={/^--dg-(window|island|panel|dialog|layer-1|layer-2|popup|toolbar|statusbar|editor|grid|input)-bg$/}
+/>
+
+<ColorSwatches
+  title="Text"
+  library="datum"
+  include={/^--dg-(text|text-secondary|text-muted|text-disabled|text-over-accent|selection-fg)$/}
+/>
+
+<ColorSwatches
+  title="Accent & interaction"
+  library="datum"
+  include={/^--dg-(accent(-fill|-fg|-hover|-pressed)?|hover-bg|pressed-bg|table-selection-bg|editor-selection-bg)$/}
+/>
+
+<ColorSwatches
+  title="Borders"
+  library="datum"
+  include={/^--dg-(border|separator|splitter|popup-border|input-border|tooltip-border)$/}
+/>
+
+<ColorSwatches
+  title="Status"
+  library="datum"
+  include={/^--dg-(success|warning|danger|info|special|neutral)(-fill|-fg)?$/}
+/>
+
+<ColorSwatches
+  title="SQL syntax"
+  library="datum"
+  include={/^--dg-editor-(keyword|string|number|line-comment|identifier|function-call|parameter|operator)$/}
+/>
+
+<TypeScale library="datum" title="Type" include={/^--dg-font/} />
+
+<SpacingScale
+  title="Radii"
+  library="datum"
+  include={/^--dg-(island|popup|button|input|checkbox|tab-pill|tree-selection|toolbar-button)-radius$/}
+/>
+
+<SpacingScale
+  title="Control metrics"
+  library="datum"
+  include={/^--dg-(island-gap|control-height|tree-row-height|popup-item-height|tab-pill-height|toolbar-height|statusbar-height|toolwindow-header-height)$/}
+/>
+
+## Source & provenance
+
+<SpecTable
+  head={["Item", "Detail"]}
+  rows={[
+    ["Repository", "`prometeo-datagrip` (the Datum desktop app, Tauri + SolidJS)"],
+    ["Path", "`src/components/{ui,shell,grid,editor}`, plus `src/theme`, `src/assets` and the grid's SQL builder from `src/features/table`"],
+    ["Commit", "`ca302d6`"],
+    ["Framework", "SolidJS 1.9, unchanged (no port); class names (`.dg-*`, `.dgg-*`, `.cm-*`), markup and CSS kept 1:1"],
+    ["Coupling removed", "`state/*` stores became props, `registerAction`, `configureDatum` and `theme()`; Tauri window, clipboard and file APIs became callbacks or `navigator.clipboard`"],
+    ["Migration notes", "`libraries/datum/MIGRATION.md` (checklist, coupling table, open points)"],
+  ]}
+/>
+
+Datum is MIT (Copyright 2026 Pablo Fornell) and not affiliated with JetBrains. Bundled third-party material, per
+`libraries/datum/NOTICE`: icons and theme values from JetBrains intellij-community (Apache 2.0); the Inter and
+JetBrains Mono fonts (SIL OFL 1.1, whose full text must ship with the fonts before a build is distributed).
+
+<Callout title="License review required" tone="warn">
+  The icons in `src/assets/icons/dg/*.svg` are proprietary DataGrip artwork, extracted from a local DataGrip
+  install and not covered by Apache 2.0. Do not redistribute them until their license has been reviewed; replace
+  them with intellij-community equivalents or original artwork otherwise.
+</Callout>

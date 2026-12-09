@@ -1,0 +1,491 @@
+/* Main window shell: toolbar, islands, tool window panels, editor area, status bar. */
+
+.dg-hidden {
+  display: none !important;
+}
+.dg-dim {
+  opacity: 0.4;
+}
+
+.dg-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--dg-window-bg);
+}
+
+/* ---------------------------------------------------------------- Main toolbar */
+.dg-main-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--dg-toolbar-height);
+  padding-left: 5px;
+  /* accent glow at the left, a violet hint in the middle, calm bar at the right; a 1px accent edge under it */
+  background:
+    linear-gradient(90deg, var(--dg-accent-border), var(--dg-special-border) 38%, transparent 75%) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--dg-toolbar-tint) 0, var(--dg-toolbar-tint-2) 38%, var(--dg-toolbar-bg) 72%);
+  color: var(--dg-toolbar-fg);
+}
+.dg-toolbar-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.dg-toolbar-center {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+.dg-toolbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  gap: 10px;
+  height: 100%;
+  padding-right: 5px;
+}
+.dg-toolbar-btn {
+  border-radius: var(--dg-toolbar-button-radius);
+}
+.dg-toolbar-btn:hover:not(.dg-disabled) {
+  background: var(--dg-toolbar-button-hover-bg);
+}
+.dg-toolbar-btn:active:not(.dg-disabled) {
+  background: var(--dg-toolbar-button-pressed-bg);
+}
+
+.dg-toolwindow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dg-toolwindow-button-width);
+  height: var(--dg-toolwindow-button-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--dg-toolbar-button-radius);
+  background: transparent;
+}
+.dg-toolwindow-button:hover {
+  background: var(--dg-toolbar-button-hover-bg);
+}
+.dg-toolwindow-button.dg-selected {
+  background: var(--dg-toolwindow-button-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--dg-accent-border);
+}
+
+/* inline menu bar (hamburger expanded) */
+.dg-menubar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.dg-menubar-item {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 1px 0 6px;
+  margin-right: 5.5px;
+  border-radius: var(--dg-toolbar-button-radius);
+}
+.dg-menubar-item:hover,
+.dg-menubar-item.dg-active {
+  background: var(--dg-toolbar-button-hover-bg);
+}
+
+.dg-window-controls {
+  display: flex;
+  height: 100%;
+  margin-right: -5px;
+}
+.dg-window-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.dg-window-btn:hover {
+  background: var(--dg-window-btn-hover-bg);
+}
+/* the light variants of the window icons are pale grey (#A8ADBD, the inactive-window look): darken them on the light toolbar */
+:root[data-theme="light"] .dg-window-btn .dg-icon {
+  filter: brightness(0.45);
+}
+.dg-window-close:hover {
+  background: var(--dg-window-close-hover-bg);
+}
+.dg-window-close:hover .dg-icon,
+:root[data-theme="light"] .dg-window-close:hover .dg-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------------------------------------------------------------- Body / islands */
+.dg-body {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--dg-body-pad-right) 0 var(--dg-body-pad-left);
+  /* tracks (set by Shell): [left] [gap] [editor] [gap] [right] / [top] [gap] [bottom] */
+  grid-template-columns: 0 0 minmax(0, 1fr) 0 0;
+  grid-template-rows: minmax(0, 1fr) 0 0;
+}
+.dg-island {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dg-island-bg);
+  border-radius: var(--dg-island-radius);
+}
+.dg-toolwindow[data-anchor="left"] {
+  grid-area: 1 / 1;
+}
+.dg-toolwindow[data-anchor="right"] {
+  grid-area: 1 / 5;
+}
+.dg-toolwindow[data-anchor="bottom"] {
+  grid-area: 3 / 1 / 4 / 6;
+}
+.dg-body > .dg-editor-area {
+  grid-area: 1 / 3;
+}
+.dg-body > .dg-split-left {
+  grid-area: 1 / 2;
+}
+.dg-body > .dg-split-right {
+  grid-area: 1 / 4;
+}
+.dg-body > .dg-split-bottom {
+  grid-area: 2 / 1 / 3 / 6;
+}
+/* maximized tool window: takes the editor's place (a bottom one the whole island area) */
+.dg-body[data-max] > .dg-editor-area {
+  display: none;
+}
+.dg-body[data-max="left"] > .dg-toolwindow.dg-maximized {
+  grid-area: 1 / 1 / 2 / 4;
+}
+.dg-body[data-max="right"] > .dg-toolwindow.dg-maximized {
+  grid-area: 1 / 3 / 2 / 6;
+}
+.dg-body[data-max="bottom"] > .dg-toolwindow:not(.dg-maximized) {
+  display: none;
+}
+
+/* MCP view (state/view.ts): the left column stays, the rest of the area is the view; the editor and the right / bottom
+   windows are hidden (not unmounted: their consoles own DB sessions). The tracks are set by Shell. */
+.dg-body > .dg-mcp-host {
+  display: none;
+  grid-area: 1 / 3 / 4 / 6;
+}
+.dg-body[data-view="mcp"] > .dg-mcp-host {
+  display: flex;
+}
+.dg-body[data-view="mcp"] > .dg-editor-area,
+.dg-body[data-view="mcp"] > .dg-toolwindow:not([data-anchor="left"]) {
+  display: none;
+}
+.dg-body[data-view="mcp"][data-max] > .dg-mcp-host {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Tool window panel */
+.dg-tw-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--dg-toolwindow-header-height);
+  padding: 0 4px 0 12px;
+  border-bottom: 1px solid var(--dg-toolwindow-header-border);
+  background: linear-gradient(90deg, var(--dg-accent-wash-soft), transparent 70%);
+  color: var(--dg-toolwindow-header-fg);
+}
+/* the tool window that has the focus: its header glow gets the violet end and an accent hairline */
+.dg-island:focus-within > .dg-tw-header,
+.dg-toolwindow:focus-within > .dg-tw-header {
+  background: linear-gradient(90deg, var(--dg-accent-wash), var(--dg-special-wash-soft) 55%, transparent 90%);
+  border-bottom-color: var(--dg-accent-border);
+}
+.dg-toolwindow-output .dg-tw-header {
+  padding-right: 10px;
+}
+.dg-tw-title {
+  flex: none;
+  margin-right: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  position: relative;
+  top: -1px;
+}
+.dg-tw-header-slot {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.dg-tw-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+  visibility: hidden;
+}
+.dg-tw-header-slot:empty + .dg-tw-actions {
+  margin-left: auto;
+}
+.dg-toolwindow:hover .dg-tw-actions,
+.dg-toolwindow:focus-within .dg-tw-actions {
+  visibility: visible;
+}
+.dg-tw-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.dg-toolbar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+}
+.dg-tw-toolbar {
+  height: 34px;
+  padding: 0 8px 0 9px;
+}
+
+/* ---------------------------------------------------------------- Editor area */
+.dg-editor-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+/* split editor: a tree of panes inside the one island, divided by 1px lines */
+.dg-editor-area {
+  flex-direction: row;
+}
+.dg-split {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.dg-split-down {
+  flex-direction: column;
+}
+.dg-split-child {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.dg-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.dg-pane-splitter {
+  position: relative;
+  background: var(--dg-tabs-border);
+}
+.dg-pane-splitter.dg-splitter-vertical {
+  width: 1px;
+}
+.dg-pane-splitter.dg-splitter-horizontal {
+  height: 1px;
+}
+.dg-pane-splitter::after {
+  content: "";
+  position: absolute;
+}
+.dg-splitter-vertical.dg-pane-splitter::after {
+  inset: 0 -3px;
+}
+.dg-splitter-horizontal.dg-pane-splitter::after {
+  inset: -3px 0;
+}
+/* only the focused pane's selected tab gets the blue pill */
+.dg-editor-area .dg-pane:not(.dg-pane-focused) .dg-tab.dg-selected {
+  background: var(--dg-tab-selected-inactive-bg);
+  border-color: var(--dg-tab-selected-inactive-border);
+}
+.dg-editor-area .dg-pane:not(.dg-pane-focused) .dg-tab.dg-tab-tinted.dg-selected {
+  background: color-mix(in srgb, var(--dg-tab-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), var(--dg-tab-selected-inactive-bg));
+}
+.dg-tabs-overflow {
+  flex: none;
+  margin-left: 4px;
+}
+.dg-editor-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- Placeholders */
+.dg-placeholder-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  color: var(--dg-text-secondary);
+  text-align: center;
+}
+.dg-placeholder-sub {
+  margin-top: 4px;
+  font-size: var(--dg-font-size-medium);
+}
+.dg-empty-hints td {
+  padding: 3px 12px;
+}
+.dg-empty-hints .dg-key {
+  color: var(--dg-text-secondary);
+}
+.dg-empty-editor {
+  flex-direction: column;
+  gap: 20px;
+}
+.dg-empty-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--dg-layer-1-bg);
+  color: var(--dg-text);
+  font: inherit;
+  cursor: default;
+}
+.dg-empty-btn:hover {
+  background: var(--dg-layer-2-bg);
+  box-shadow: inset 0 0 0 1px var(--dg-accent-border);
+}
+
+/* ---------------------------------------------------------------- Status bar */
+.dg-statusbar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--dg-statusbar-height);
+  padding: 0 6px 4px 15px;
+  /* accent glow at the left, violet at the right; a 1px accent edge on top */
+  background:
+    linear-gradient(90deg, var(--dg-special-border), var(--dg-accent-border) 62%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--dg-statusbar-tint) 0, var(--dg-statusbar-bg) 45%, var(--dg-statusbar-tint-2) 100%);
+  color: var(--dg-statusbar-fg);
+  white-space: nowrap;
+}
+.dg-status-path {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dg-statusbar-breadcrumb-fg);
+}
+.dg-status-crumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dg-status-crumb.dg-clickable:hover {
+  color: var(--dg-statusbar-hover-fg);
+}
+.dg-status-sep {
+  margin: 0 4px;
+}
+.dg-status-right {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.dg-status-widget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+.dg-status-icon {
+  padding: 0 6px;
+}
+.dg-progress {
+  display: inline-block;
+  width: 104px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--dg-progress-track);
+}
+.dg-progress-bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--dg-progress-fg), var(--dg-progress-fg-end));
+  border-radius: 2px;
+}
+.dg-progress-bar.dg-indeterminate {
+  animation: dg-indeterminate 1.2s ease-in-out infinite alternate;
+}
+@keyframes dg-indeterminate {
+  from {
+    margin-left: 0;
+  }
+  to {
+    margin-left: 70%;
+  }
+}
+.dg-status-widget.dg-clickable:hover {
+  color: var(--dg-statusbar-hover-fg);
+}
+.dg-status-task {
+  gap: 8px;
+}
+.dg-status-cancel {
+  display: flex;
+  margin-left: -2px;
+  cursor: default;
+}
+.dg-status-cancel:hover {
+  color: var(--dg-statusbar-hover-fg);
+}
+.dg-status-more {
+  margin-left: -2px;
+  cursor: default;
+}
+.dg-status-more:hover {
+  color: var(--dg-statusbar-hover-fg);
+}
+
+/* ---------------------------------------------------------------- Reduced motion */
+/* The busy spinners keep turning (they carry information); the indeterminate bar stops and shows a fixed segment. */
+@media (prefers-reduced-motion: reduce) {
+  .dg-progress-bar.dg-indeterminate {
+    width: 40%;
+    margin-left: 30%;
+    animation: none;
+  }
+}

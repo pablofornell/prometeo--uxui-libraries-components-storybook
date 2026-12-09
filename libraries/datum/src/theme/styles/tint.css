@@ -1,0 +1,24 @@
+/*
+ * Data source color (Set Color): tree rows and editor tabs. In the app these rules sit in features/explorer/explorer.css
+ * (an app screen, out of scope); the `Tree` (`rowColor`) and `Tabs` (`color`) of the UI kit depend on them, so they live here.
+ * Strength: --dg-ds-tint-k, set by configureDatum({ dataSourceColors, dataSourceColorIntensity }); 0 paints nothing.
+ * The last rule tints the SQL editor of a console: a host wraps `SqlEditor` in `.dgc-editor.dg-ds-tinted` with `--dg-ds-tint` set.
+ */
+.dg-tree-row.dg-tinted:not(.dg-selected) {
+  border-radius: 0; /* no seams between the tinted rows */
+  background: color-mix(in srgb, var(--dg-row-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), transparent);
+}
+.dg-tab.dg-tab-tinted:not(.dg-selected):not(:hover) {
+  background: color-mix(in srgb, var(--dg-tab-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), transparent);
+}
+.dg-tab.dg-tab-tinted.dg-selected {
+  background: color-mix(in srgb, var(--dg-tab-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), var(--dg-tab-selected-inactive-bg));
+}
+.dg-island:focus-within .dg-tab.dg-tab-tinted.dg-selected,
+.dg-tabs-focused .dg-tab.dg-tab-tinted.dg-selected {
+  background: color-mix(in srgb, var(--dg-tab-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), var(--dg-tab-selected-bg));
+}
+.dgc-editor.dg-ds-tinted .sql-editor .cm-editor,
+.dgc-editor.dg-ds-tinted .sql-editor .cm-gutters {
+  background: color-mix(in srgb, var(--dg-ds-tint) calc(var(--dg-ds-tint-mix) * var(--dg-ds-tint-k, 1)), var(--dg-editor-bg));
+}
