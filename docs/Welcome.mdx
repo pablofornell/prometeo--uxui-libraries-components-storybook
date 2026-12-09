@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Architecture, Commands, Hero, LibraryGrid, LinkCards, Steps } from '../.storybook/blocks';
+
+<Meta title="Welcome" />
+
+<Hero
+  eyebrow="UX/UI Library Component System"
+  title={<>Every component library, <em>one workspace.</em></>}
+  actions={[
+    { label: 'Add a library', to: 'Guides/Adding a library', primary: true },
+    { label: 'Read the conventions', to: 'Guides/Conventions' },
+  ]}
+>
+  UULCS stores, organizes, creates and iterates component libraries. A library is a folder under{' '}
+  <strong>libraries/</strong>. Storybook finds it, scopes its CSS and documents it, with no config change.
+</Hero>
+
+## Libraries
+
+Each card reads the library's `package.json` manifest. The counts come from the live Storybook index.
+
+<LibraryGrid />
+
+## How it works
+
+<Steps
+  items={[
+    {
+      title: 'Library',
+      body: <>A folder <code>libraries/&lt;id&gt;/</code> with a <code>uulcs</code> manifest, theme tokens and components. Written like the original app.</>,
+      code: 'npm run new:library -- acme',
+    },
+    {
+      title: 'Scope',
+      body: <>At build time every CSS file of the library is prefixed with <code>html.lib-&lt;id&gt;</code>. Libraries never collide.</>,
+      code: ':root → html.lib-acme',
+    },
+    {
+      title: 'Story',
+      body: <>On each page the decorator sets <code>&lt;html class="lib-&lt;id&gt;"&gt;</code> and the theme. Stories render as in the app.</>,
+      code: 'Acme/Primitives/Button',
+    },
+  ]}
+/>
+
+<Architecture />
+
+## Quick start
+
+Node 22.12 or newer is required (see `.nvmrc`).
+
+<Commands
+  items={[
+    { cmd: 'npm run storybook', note: 'Dev server on :6006' },
+    { cmd: 'npm run new:library -- acme --name "Acme"', note: 'Scaffold a library' },
+    { cmd: 'npm run new:component -- acme Button', note: 'Scaffold a component + stories' },
+    { cmd: 'npm test', note: 'Unit tests (Vitest)' },
+    { cmd: 'npm run typecheck', note: 'TypeScript' },
+    { cmd: 'npm run build-storybook', note: 'Static build in storybook-static/' },
+  ]}
+/>
+
+## Guides
+
+<LinkCards
+  items={[
+    { to: 'Guides/Conventions', title: 'Conventions', body: 'Folder layout, manifest, naming and story rules.' },
+    { to: 'Guides/Adding a library', title: 'Adding a library', body: 'Scaffold or migrate a library into libraries/.' },
+    { to: 'Guides/Creating a component', title: 'Creating a component', body: 'The new:component flow and what it writes.' },
+    { to: 'Guides/Theming & scoping', title: 'Theming & scoping', body: 'How CSS stays inside its library (D4, D5).' },
+  ]}
+/>

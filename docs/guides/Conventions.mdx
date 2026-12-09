@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, SpecTable, PageHeader } from '../../.storybook/blocks';
+
+<Meta title="Guides/Conventions" />
+
+<PageHeader eyebrow="Guide" title="Conventions">
+  The rules every library follows. They are what lets Storybook pick up a new library with no config change.
+</PageHeader>
+
+## A library is a folder
+
+```text
+libraries/<id>/
+  package.json          name @uulcs/<id>, main src/index.ts, "uulcs" manifest
+  README.md
+  NOTICE                licenses of bundled fonts or code, when needed
+  src/
+    index.ts            public exports
+    theme/index.css     theme tokens (:root[data-theme="dark" | "light"])
+    components/<Name>/  <Name>.tsx · <Name>.css · <Name>.stories.tsx
+  docs/
+    Overview.mdx        the library's first page in the sidebar
+```
+
+- `id` matches `[a-z][a-z0-9-]*`. It is the folder name, the CSS scope (`html.lib-<id>`) and the package suffix (`@uulcs/<id>`).
+- Components may live at any depth under `src/` (for example `src/grid/DataGrid/`). Storybook loads every `src/**/*.stories.tsx`, `src/**/*.mdx` and `docs/**/*.mdx`.
+- Unit tests of pure logic sit next to the code as `src/**/*.test.ts(x)` and run with `npm test` (Vitest, jsdom).
+
+## The manifest
+
+The `uulcs` field of `package.json` is the library's identity. The registry (`.storybook/libraries.ts`) reads it for the Welcome page and the Overview headers.
+
+```json
+{
+  "name": "@uulcs/acme",
+  "version": "0.1.0",
+  "description": "Acme component library.",
+  "main": "src/index.ts",
+  "uulcs": {
+    "displayName": "Acme",
+    "source": { "repo": "https://github.com/org/acme", "path": "src/components", "commit": "4f2c1a9" },
+    "framework": "solid",
+    "originalFramework": "solid",
+    "accent": "#6c8cff"
+  }
+}
+```
+
+<SpecTable
+  head={["Field", "Use"]}
+  rows={[
+    ["`displayName`", "First segment of every story title and the sidebar group name."],
+    ["`source.repo` / `path` / `commit`", "Where the components came from. Pin the commit you migrated from."],
+    ["`framework` / `originalFramework`", "Rendering framework now, and before a port (for example `leptos` → `solid`)."],
+    ["`accent`", "Library color in cards and headers. Decorative only."],
+  ]}
+/>
+
+## Stories
+
+- File: `*.stories.tsx` next to the component, with `tags: ['autodocs']` and types from `storybook-solidjs-vite` (`Meta`, `StoryObj`).
+- Title: `<DisplayName>/<Group>/<Name>`, for example `Datum/Grid/DataGrid`. The scaffold fills it in.
+- Set: one `Playground` story with controls, plus one story per meaningful variant or state.
+- Stories import their component only (relative path). They never import the theme: Storybook loads every `src/theme/index.css`.
+
+## Sidebar order
+
+Welcome, then the guides, then libraries A–Z. Inside a library `Overview` comes first, then groups A–Z. This is `options.storySort` in `.storybook/preview.tsx`.
+
+## Portability
+
+- No Tauri API and no Leptos/WASM imports in `libraries/`.
+- App state (keymap, overlays, persistence, window controls) becomes props and callbacks, or a small local module copied into the library.
+- Libraries do not import each other.
+- Each library keeps its own fonts and their licenses (`NOTICE`).
+
+<Callout title="One install rule">
+  Only the coordinator runs `npm install`. If a library needs a package, report it. Runtime dependencies move to `libraries/<id>/package.json`.
+</Callout>

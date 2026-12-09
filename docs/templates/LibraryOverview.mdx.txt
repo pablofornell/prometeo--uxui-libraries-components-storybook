@@ -1,0 +1,79 @@
+{/*
+  UULCS · Library Overview template
+  ---------------------------------
+  Copy to libraries/<id>/docs/Overview.mdx (replace the scaffolded file) and fill in:
+
+    __ID__            folder name under libraries/ (e.g. deepgit)
+    __NAME__          uulcs.displayName from package.json (e.g. DeepGit) — must match story titles
+    __PREFIX__        the library's token prefix, e.g. --dg- ; use "--" when tokens have no prefix
+    __LEAD__          one or two sentences: what the library is for, where it came from
+
+  Rules:
+  - Keep the <Meta title="__NAME__/Overview" />: storySort puts "Overview" first in the library.
+  - LibraryHeader and ComponentList read package.json and the Storybook index: no data to copy here.
+  - Token blocks read CSS custom properties live from html.lib-__ID__ (set by the preview decorator on
+    every library page). Narrow them with `prefix` (string or array), `include` / `exclude` (RegExp).
+    Each block renders an empty state when nothing matches: tune the prefixes, then delete what stays empty.
+  - Keep sections short. Delete any section that has nothing true to say. No filler.
+  - The .txt extension keeps Storybook from indexing this template.
+  - Delete this comment block.
+*/}
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  Callout,
+  ColorSwatches,
+  ComponentList,
+  LibraryHeader,
+  SpacingScale,
+  TokenTable,
+  TypeScale,
+} from '../../../.storybook/blocks';
+
+<Meta title="__NAME__/Overview" />
+
+<LibraryHeader id="__ID__">
+  __LEAD__
+</LibraryHeader>
+
+## Components
+
+<ComponentList id="__ID__" />
+
+## Usage
+
+```tsx
+import { Button } from '@uulcs/__ID__';
+
+<Button variant="primary">Save</Button>;
+```
+
+Components keep the original app's look and markup. Theme tokens load once for the whole library
+(`src/theme/index.css`); every component imports only its own CSS. Switch **Theme** in the toolbar to see
+the light tokens.
+
+## Colors
+
+<ColorSwatches library="__ID__" prefix="__PREFIX__" exclude={/editor|grid|console/} />
+
+## Typography
+
+<TypeScale library="__ID__" prefix="__PREFIX__" include={/font/} />
+
+## Spacing & radii
+
+<SpacingScale library="__ID__" prefix="__PREFIX__" include={/space|gap|padding|radius|height/} />
+
+## All tokens
+
+Every custom property of the library, dark and light. Click a name to copy `var(--name)`.
+
+<TokenTable library="__ID__" prefix="__PREFIX__" />
+
+## Source & licenses
+
+Migrated from the source repo at the commit shown above. Bundled fonts and third-party code are listed in
+`libraries/__ID__/NOTICE`.
+
+<Callout title="Fidelity">
+  Report any visual difference from the original app instead of restyling the component (plan D7).
+</Callout>

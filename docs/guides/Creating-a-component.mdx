@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, SpecTable, Commands, PageHeader } from '../../.storybook/blocks';
+
+<Meta title="Guides/Creating a component" />
+
+<PageHeader eyebrow="Guide" title="Creating a component">
+  `new:component` writes a SolidJS component, its CSS and its stories, and exports it from the library.
+</PageHeader>
+
+## Run it
+
+<Commands
+  items={[
+    { cmd: 'npm run new:component -- acme Button', note: 'Group: Primitives (default)' },
+    { cmd: 'npm run new:component -- acme DataGrid --group Grid', note: 'Story title Acme/Grid/DataGrid' },
+  ]}
+/>
+
+<SpecTable
+  head={["Argument", "Rule"]}
+  rows={[
+    ["`<id>`", "An existing library folder. If it is missing the script stops and prints the `new:library` command."],
+    ["`<Name>`", "PascalCase (`^[A-Z][A-Za-z0-9]*$`). It names the folder, the files and the export."],
+    ["`--group`", "Second segment of the story title. Default `Primitives`."],
+  ]}
+/>
+
+The script refuses to overwrite existing files.
+
+## What it writes
+
+```text
+libraries/acme/src/components/Button/
+  Button.tsx            Solid component, splitProps, class "acme-button acme-button--<variant>"
+  Button.css            plain classes on library tokens: var(--accent) var(--surface) var(--border) …
+  Button.stories.tsx    title "Acme/Primitives/Button", tags ['autodocs'], Playground + Secondary
+libraries/acme/src/index.ts
+  + export * from './components/Button/Button';
+```
+
+The CSS class is `<id>-<kebab-name>` (`DataGrid` → `acme-data-grid`), so names stay unique even before scoping.
+
+## The generated stories
+
+```tsx
+import type { Meta, StoryObj } from 'storybook-solidjs-vite';
+import { Button } from './Button';
+
+const meta = {
+  title: 'Acme/Primitives/Button',
+  component: Button,
+  tags: ['autodocs'],
+  args: { children: 'Button' },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = { args: { variant: 'primary' } };
+export const Secondary: Story = { args: { variant: 'secondary' } };
+```
+
+## Iterate
+
+1. Replace the starter markup and CSS with the real component. Write CSS as the app would: plain classes, theme variables, even `body` or `*` rules. Scoping is automatic.
+2. Keep `Playground` wired to controls (`args`, `argTypes`). Add one story per meaningful variant or state: disabled, loading, empty, error, long content.
+3. Check both themes with the **Theme** toolbar switch. The library's `data-theme` tokens apply right away.
+4. Pure logic goes in its own module with a `*.test.ts` next to it.
+
+<Callout title="Do not import the theme in stories">
+  `.storybook/preview.tsx` loads every `libraries/*/src/theme/index.css` once. A component imports only its own CSS (`import './Button.css'`).
+</Callout>

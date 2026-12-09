@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Commands, PageHeader, Steps } from '../../.storybook/blocks';
+
+<Meta title="Guides/Adding a library" />
+
+<PageHeader eyebrow="Guide" title="Adding a library">
+  One command creates a working library. Storybook finds it by glob, so there is nothing to register.
+</PageHeader>
+
+## Scaffold
+
+<Commands
+  items={[
+    { cmd: 'npm run new:library -- acme --name "Acme"', note: 'id acme, display name Acme' },
+  ]}
+/>
+
+`--name` is optional: without it the display name is the id in title case (`my-kit` → `My Kit`). The script refuses an invalid id or an existing folder, and never overwrites a file.
+
+It writes five files:
+
+```text
+libraries/acme/
+  package.json          @uulcs/acme 0.1.0, "uulcs" manifest
+  README.md
+  src/index.ts          public entry (new:component appends exports)
+  src/theme/index.css   starter tokens --bg --fg --accent … (dark + light)
+  docs/Overview.mdx     <Meta title="Acme/Overview" />
+```
+
+## Then
+
+<Steps
+  items={[
+    {
+      title: 'Fill the manifest',
+      body: <>Set <code>description</code>, <code>source</code> (repo, path, commit), <code>framework</code>, <code>originalFramework</code> and <code>accent</code> in <code>package.json</code>.</>,
+    },
+    {
+      title: 'Add components',
+      body: <>Scaffold with <code>new:component</code>, or move existing code under <code>src/</code> with its CSS and stories.</>,
+      code: 'npm run new:component -- acme Button',
+    },
+    {
+      title: 'Run Storybook',
+      body: <>The library appears in the sidebar under its display name, with <code>Overview</code> first, and as a card on Welcome.</>,
+      code: 'npm run storybook',
+    },
+  ]}
+/>
+
+## Migrating an existing library
+
+Copy the components with their CSS as they are. The CSS does not need a rewrite: `:root`, `html`, `body` and `*` selectors are scoped for you (see [Theming & scoping](?path=/docs/guides-theming-scoping--docs)).
+
+1. Put the app's theme entry in `src/theme/index.css`, importing the other theme files (`@import "./tokens.css";`) in the app's load order.
+2. Keep fonts inside the library (`src/theme/fonts/`) and list their licenses in `NOTICE`.
+3. Replace app coupling: Tauri calls, global stores and window controls become props, callbacks or a small local module.
+4. Move runtime dependencies to `libraries/<id>/package.json` and report them: the coordinator runs `npm install` once.
+5. Move the unit tests of pure logic next to the modules (`*.test.ts`).
+6. Pin `source.commit` to the commit you migrated from.
+
+<Callout title="Check before you finish">
+  `npm run typecheck`, `npm test` and `npm run build-storybook` pass, and every component renders in both themes from the toolbar.
+</Callout>

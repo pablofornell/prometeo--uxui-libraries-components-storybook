@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, SpecTable, PageHeader } from '../../.storybook/blocks';
+
+<Meta title="Guides/Theming & scoping" />
+
+<PageHeader eyebrow="Guide" title="Theming & scoping">
+  Every library keeps its original global CSS, and none of it leaks into another library. Two pieces do this:
+  a build-time scope (D4) and a runtime decorator (D5).
+</PageHeader>
+
+## The problem
+
+The source apps put their tokens on `:root[data-theme="dark|light"]` and style `html`, `body` and `*` directly. Loaded together in one Storybook frame, their rules collide. Dialogs, menus and tooltips render through Portals into `document.body`, so a wrapper `<div>` cannot hold the scope: it must sit on `<html>`.
+
+## D4 · Build-time scope
+
+`.storybook/scope-css.ts` is a PostCSS step. It rewrites every CSS file under `libraries/<id>/` and leaves every other file alone.
+
+<SpecTable
+  head={["Library source", "In the browser"]}
+  rows={[
+    ["`:root[data-theme=\"dark\"] { --bg: #14161a }`", "`html.lib-acme[data-theme=\"dark\"] { --bg: #14161a }`"],
+    ["`html { font-size: 13px }`", "`html.lib-acme { font-size: 13px }`"],
+    ["`body { background: var(--bg) }`", "`html.lib-acme body { background: var(--bg) }`, story view only (see below)"],
+    ["`* { box-sizing: border-box }`", "`html.lib-acme *:where(…) { box-sizing: border-box }`, not in the docs layout (see below)"],
+    ["`.btn:hover > span { … }`", "`html.lib-acme .btn:hover > span { … }`"],
+    ["`@media (…) { .a { … } }`", "`@media (…) { html.lib-acme .a { … } }`"],
+    ["`@keyframes spin { … }` · `animation: spin 1s`", "`@keyframes lib-acme--spin { … }` · `animation: lib-acme--spin 1s`"],
+    ["`@font-face { … }`", "unchanged"],
+  ]}
+/>
+
+- `:root` and `html` merge into the scope; so do a leading `[data-theme…]` and a leading `:is(:root)` / `:where(html…)`. Everything else gets the scope as an ancestor; `:host` stays as is.
+- Keyframes names are global, so each library's get the `lib-<id>--` prefix, and so do the `animation` values (and `--*anim*` tokens) that use a name the library defines.
+- Docs pages share the document with the library. Element rules (no class or id: resets on `h1`, `p`, `ul`, `button`, `*`, `:focus`) do not apply in the docs layout (`#storybook-docs`) but do inside story blocks (`.sb-story`) and portals. `html`/`body` rules apply only in the story view; on docs pages their inherited text base (font, color, line-height…) goes to story blocks and portals instead, so a component looks the same in a docs block as in its story. Custom properties are never guarded. All guards sit in `:where()`: specificity does not change.
+- The step is idempotent, and CSS nesting keeps working (only the outer rule is prefixed).
+- Imports with `?inline` go through PostCSS. Imports with `?raw` are served pre-scoped by a small Vite plugin, so they cannot escape either.
+- Tailwind (Helios, D16) runs first, then the scope step prefixes its utilities and its reset like any other library CSS.
+
+## D5 · Runtime decorator
+
+`withLibrary` in `.storybook/preview.tsx` reads the story path, extracts `<id>` from `libraries/<id>/`, and sets:
+
+```html
+<html class="lib-acme" data-theme="dark">
+```
+
+Only one `lib-*` class is present at a time. When the library changes, the inline style and the `data-*` attributes (except `data-theme`) that the previous library's code wrote on `<html>` are removed. MDX pages of a library (its `docs/` folder) get the same class through the docs event, so an Overview page can show live tokens. Pages outside `libraries/`, like this one, have no library class.
+
+## Example
+
+A library ships this theme and one component:
+
+```css
+/* libraries/acme/src/theme/index.css */
+:root[data-theme="dark"]  { --bg: #14161a; --fg: #e6e8eb; --accent: #6c8cff; }
+:root[data-theme="light"] { --bg: #ffffff; --fg: #16181d; --accent: #3b5bdb; }
+body { background: var(--bg); color: var(--fg); }
+
+/* libraries/acme/src/components/Button/Button.css */
+.acme-button { background: var(--accent); }
+```
+
+On `Acme/Primitives/Button` the html element is `class="lib-acme" data-theme="dark"`. The scoped rules match, so the button gets `#6c8cff` on `#14161a`. Switch the toolbar to **Light**: only `data-theme` changes, and the light tokens apply. Open a `Datum` story: the class becomes `lib-datum`, and no Acme rule matches any more, `body` background included.
+
+## Theme switch
+
+The toolbar **Theme** global (D6, default dark) drives `data-theme` for the libraries. The Storybook frame and these docs follow your OS appearance instead, so a library can be checked in light mode inside a dark workspace.
+
+<Callout title="Do not fight the scope" tone="warn">
+  Write library CSS as the original app did. Do not hand-prefix selectors with `html.lib-<id>`, and do not put CSS that must stay global inside `libraries/`. Load theme files through `src/theme/index.css` only.
+</Callout>
