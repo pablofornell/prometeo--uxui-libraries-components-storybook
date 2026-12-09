@@ -1,0 +1,116 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  Callout,
+  ColorSwatches,
+  ComponentList,
+  LibraryHeader,
+  SpacingScale,
+  SpecTable,
+  TypeScale,
+} from '../../../.storybook/blocks';
+
+<Meta title="Helios/Overview" />
+
+<LibraryHeader id="helios">
+  The design system of Nautilus Backtester UI, a desktop app to configure, run and study NautilusTrader
+  backtests: run lists, metric strips, virtual tables, search, a command palette and linked price and equity
+  charts. The original components are Rust/Leptos 0.8 compiled to WebAssembly; this library is a SolidJS port
+  with the same DOM, class strings, ARIA and keyboard behavior, styled with Tailwind v4 on the app's tokens.
+</LibraryHeader>
+
+## Components
+
+<ComponentList id="helios" />
+
+## Using it
+
+```tsx
+import { Button, DataTable, memoryFetcher, PriceChart, ToastHost, TooltipHost, ContextMenuHost, toast } from '@uulcs/helios';
+
+// Mount the page hosts once, next to the app root.
+<>
+  <App />
+  <TooltipHost />      {/* styles every data-tip and title */}
+  <ToastHost />        {/* toast(kind, text, link?) from anywhere */}
+  <ContextMenuHost />  {/* contextMenu.open(event, items) */}
+</>;
+
+// Charts get their data through props; give them a parent with a height.
+<div style={{ height: '420px' }}>
+  <PriceChart runId={run.id} fetchData={api.getChartData} fetchWindow={api.getChartWindow} barLimit={20_000} />
+</div>;
+```
+
+- **Controlled inputs.** Fields take `value` + `onChange`, toggles `checked` + `onChange`, tabs `active` + `onChange`, overlays `open` + `onClose`. No component keeps app state.
+- **Backend data via props.** `DataTable` takes a page fetcher `fetch(offset, limit)` (`memoryFetcher(rows)` for in-memory data). `PriceChart` takes `fetchData(runId, signal)` and `fetchWindow(request, signal)`; each request gets an `AbortController`, and a rejected `ApiError` shows as `code: message`.
+- **Charts follow the theme.** They read colors from the CSS tokens (`ChartTheme.read()`) and watch `<html data-theme>`. Price, equity and compare charts use Lightweight Charts 5.2.1; `LineChart` and `HistogramChart` are plain SVG. Chart times are nanoseconds (`ts_ns`); table timestamps are milliseconds, formatted in UTC by `fmt`.
+- **Pure helpers are public too:** `fmt`, `fuzzy`, `numeric`, `params`, `vwindow`, `search`, `heat`, and the domain types (`RunRecord`, `ParamSpec`, `RowsPage`, `ChartData`, ...).
+
+## Theming
+
+Tokens live in `src/theme/index.css`, copied unchanged from the app's `tokens.css`: dark by default, light on
+`data-theme="light"` (toolbar **Theme**). Tailwind v4 utilities map onto them (`bg-bg-1`, `text-text-1`,
+`border-glass-border`). Two brand colors: violet `--accent` and neon green `--brand-2`; profit is green, loss is red.
+Each swatch shows the dark and the light value; click a name to copy `var(--name)`.
+
+<ColorSwatches library="helios" title="Surfaces & text" prefix={['--bg-', '--border', '--text-', '--glass-', '--overlay']} />
+
+<ColorSwatches library="helios" title="Accent & brand" prefix={['--accent', '--on-accent', '--brand-2', '--on-brand-2', '--focus-ring']} />
+
+<ColorSwatches
+  library="helios"
+  title="Status & P&L"
+  prefix={['--up', '--on-up', '--down', '--on-down', '--profit', '--loss', '--danger', '--on-danger', '--warn', '--on-warn', '--info']}
+/>
+
+<ColorSwatches library="helios" title="Charts & series palette" prefix={['--chart-', '--rainbow-']} exclude={/^--rainbow-(1|7|9)$/} />
+
+<TypeScale library="helios" prefix={['--font-ui', '--font-mono', '--text-']} exclude={/line-height/} fontFamily="--font-ui" />
+
+<SpacingScale
+  library="helios"
+  title="Spacing & control sizes"
+  prefix={['--spacing', '--control', '--row-h', '--panel-', '--dialog-head-h', '--splitter-w', '--focus-ring-w']}
+/>
+
+<SpacingScale library="helios" title="Radii" prefix="--radius-" />
+
+## Source & provenance
+
+<SpecTable
+  head={["Fact", "Value"]}
+  rows={[
+    ["Source repo", "`helios-nautilus-backtester-ui`"],
+    ["Path", "`crates/backtester-ui/src/components` and `src/charts`; theme from `styles/tokens.css` + `styles/app.css`"],
+    ["Commit", "`a1e625b`"],
+    ["Original framework", "Leptos 0.8.22 (CSR, Rust → WebAssembly)"],
+    ["Port", "SolidJS 1.9 + TypeScript, Tailwind v4, Lightweight Charts 5.2.1 from npm"],
+    ["Tests", "Every Rust `#[test]` case ported to Vitest: 128 for the pure modules, 110 for the charts"],
+  ]}
+/>
+
+How Leptos idioms map to Solid (full table in `libraries/helios/MIGRATION.md`):
+
+<SpecTable
+  head={["Leptos 0.8", "Solid port"]}
+  rows={[
+    ["`RwSignal<T>` prop (two-way)", "Controlled prop + callback: `value`/`onChange`, `open`/`onClose`, `sort`/`onSort`"],
+    ["`Signal<T>` / `MaybeSignal`, `Callback<T>`", "Plain prop read reactively, function prop"],
+    ["`Children` / `ViewFn`", "`children` or `JSX.Element` props (`actions`, `footer`, `first`, `second`)"],
+    ["`use_app()` toasts, palette, search, context menu", "`toast()` store + `ToastHost`; `CommandPalette` / `SearchModal` props; `contextMenu` handle"],
+    ["`use_api()` chart calls", "Props `fetchData` / `fetchWindow` with an `AbortSignal`"],
+    ["`thread_local!` / `StoredValue`", "Module variables or signals (`modalStack`, tooltip and toast stores)"],
+    ["Enums, builder structs", "String-literal unions; small classes with the same names (`MenuItem`, `Column`, `Cell`, `NumberRule`)"],
+    ["`chrono::DateTime<Utc>`, `i64` ns", "`Timestamp` in ms (UTC); chart times as JS `number` ns, exact up to 2116"],
+  ]}
+/>
+
+Differences to know: `search.Filters` is immutable; a float default such as `1.0` shows as `1`; `SearchModal`
+shows retry buttons only with `onRetry`; the `PriceChart` failure overlay sits at `z-[3]` so the chart canvases do
+not paint over it. App-screen CSS (code editor, `.dt` and `.heat` tables, the full-height shell) was not ported.
+
+<Callout title="Licenses">
+  The source project is MIT (Copyright 2026 Pablo Fornell). No fonts are bundled: Helios uses the system font
+  stack. The charts use TradingView Lightweight Charts™ 5.2.1 under the Apache License 2.0; its NOTICE and license
+  text ship in `libraries/helios/NOTICE` and `libraries/helios/licenses/`.
+</Callout>
