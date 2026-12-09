@@ -1,0 +1,23 @@
+<!-- UULCS docs polish (preview iframe). Only touches Storybook's docs container, never stories or libraries. -->
+<style>
+  /* Code fonts may ship ligatures (`-<` or `--` would render as arrows/dashes): show source text as typed. */
+  .sbdocs code,
+  .sbdocs pre,
+  .docblock-source,
+  .docblock-argstable code {
+    font-variant-ligatures: none;
+  }
+  /* Prose measure and rhythm */
+  .sbdocs-content > p:not(.uu),
+  .sbdocs-content > ul:not(.uu),
+  .sbdocs-content > ol:not(.uu) {
+    max-width: 760px;
+  }
+  .sbdocs-content > h2 {
+    margin-top: 48px;
+    letter-spacing: -0.01em;
+  }
+  .sbdocs-content > h3 {
+    margin-top: 32px;
+  }
+</style>
