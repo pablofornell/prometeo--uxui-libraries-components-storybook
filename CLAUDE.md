@@ -54,6 +54,14 @@ Manifest (`package.json` field `uulcs`): `displayName`, `source {repo, path, com
 - Stories per component: `Playground` (controls) + one story per meaningful variant/state.
 - Unit tests of pure logic: `src/**/*.test.ts(x)` inside the library (vitest, jsdom).
 
+## Minimum supported resolution (all UIs)
+
+- Every application/UI defines a **minimum supported resolution** (viewport width × height), chosen for its problem domain (e.g. a data grid or IDE-like tool needs more room than a settings panel or a mobile form).
+- At that resolution and above, the UX/UI must be fully correct: no clipped or overlapping content, no hidden or unreachable controls, no broken layouts, usable without horizontal page scroll.
+- The minimum is a hard floor, never reduced to save effort: below it the UI may degrade or scroll, but the floor itself is not negotiable once set.
+- Record it where the UI is defined (a library's `docs/` overview or the app's README) and enforce it where possible (e.g. `min-width`/`min-height` on the app root, the window's minimum size in desktop shells).
+- Check it: review layouts and stories at exactly the minimum resolution, not only at comfortable sizes.
+
 ## Portability rules
 
 - No Tauri API, no Leptos/WASM imports in `libraries/`. App state (keymap, overlays, persistence, window controls) becomes props/callbacks or a small local module copied into the library.
