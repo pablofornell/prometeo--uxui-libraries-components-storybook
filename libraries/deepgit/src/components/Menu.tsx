@@ -276,6 +276,16 @@ function MenuPanel(props: { level: Accessor<Level>; depth: number }): JSX.Elemen
   const items = createMemo(() => props.level().items);
   const search = createMemo(() => props.level().search);
   const noMatch = () => !!props.level().query?.trim() && items().length === 0;
+  // The tick and icon columns take space only when some item of the panel uses them: a menu with no ticks or no icons
+  // (the text menu of a field, for example) starts its labels at the left edge. A search reads every item, not only the
+  // matches, so the columns do not come and go while the user types.
+  const columns = createMemo(() => {
+    const every = props.level().all ?? items();
+    return {
+      check: every.some((it) => !it.separator && !it.heading && it.checked !== undefined),
+      icon: every.some((it) => !it.separator && !it.heading && !!it.icon),
+    };
+  });
   let list: HTMLDivElement | undefined;
   let input: HTMLInputElement | undefined;
   // the highlighted row stays in view when the list scrolls
@@ -309,6 +319,7 @@ function MenuPanel(props: { level: Accessor<Level>; depth: number }): JSX.Elemen
     <div
       ref={box}
       class="dg-popup dg-menu"
+      classList={{ "no-check": !columns().check, "no-icon": !columns().icon }}
       role="menu"
       data-menu-level={props.depth}
       style={{ visibility: "hidden" }}
